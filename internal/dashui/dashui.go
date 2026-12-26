@@ -343,124 +343,7 @@ func WriteHTML(w http.ResponseWriter, sess *Session, title, body string) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="%s">
 <title>%s</title>
-<style>
-:root {
-  color-scheme: dark;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius: 6px;
-  --color-bg: #121018;
-  --color-surface: #1b1824;
-  --color-surface-hover: #242030;
-  --color-border: #2d2838;
-  --color-border-strong: #3d3750;
-  --color-text: #f4f2f8;
-  --color-text-muted: #a39bb3;
-  --color-primary: #b4a6ff;
-  --color-on-primary: #16131e;
-  --color-danger: #ff6b7a;
-  --color-danger-soft: rgba(255,107,122,.12);
-  --color-success: #3dd68c;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.28);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --color-bg: #f4f6f9;
-    --color-surface: #ffffff;
-    --color-surface-hover: #eef1f6;
-    --color-border: #e4e0d9;
-    --color-border-strong: #d4cfc6;
-    --color-text: #1f1b2d;
-    --color-text-muted: #5f586c;
-    --color-primary: #5341d6;
-    --color-on-primary: #ffffff;
-    --color-danger: #c23b4e;
-    --color-danger-soft: rgba(194,59,78,.10);
-    --color-success: #1a8f5c;
-    --shadow-sm: 0 1px 2px rgba(31,27,45,.05);
-  }
-}
-html[data-theme="light"] {
-  color-scheme: light;
-  --color-bg: #f4f6f9;
-  --color-surface: #ffffff;
-  --color-surface-hover: #eef1f6;
-  --color-border: #e4e0d9;
-  --color-border-strong: #d4cfc6;
-  --color-text: #1f1b2d;
-  --color-text-muted: #5f586c;
-  --color-primary: #5341d6;
-  --color-on-primary: #ffffff;
-  --color-danger: #c23b4e;
-  --color-danger-soft: rgba(194,59,78,.10);
-  --color-success: #1a8f5c;
-  --shadow-sm: 0 1px 2px rgba(31,27,45,.05);
-}
-html, body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); line-height: 1.5; }
-body.plugin-ui { padding: 0 0 1.5rem; }
-.plugin-ui-head { margin: 0 0 1.15rem; }
-.plugin-ui-head h1 { font-size: 1.05rem; font-weight: 650; margin: 0 0 .35rem; letter-spacing: -0.01em; }
-.muted { color: var(--color-text-muted); font-size: .85rem; }
-.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.05rem 1.15rem; margin: 0 0 1rem; box-shadow: var(--shadow-sm); }
-.card h2 { font-size: .92rem; font-weight: 650; margin: 0 0 .65rem; }
-.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
-nav.row { margin: 0 0 1rem; }
-label { display: block; font-size: .8rem; font-weight: 600; margin: .45rem 0 .2rem; }
-input, textarea, select {
-  width: 100%%; max-width: 40rem; font: inherit; color: var(--color-text);
-  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 4px; padding: .45rem .6rem;
-}
-button, .btn {
-  font: inherit; font-weight: 600; font-size: .875rem; padding: .45rem .9rem; border-radius: 4px; cursor: pointer;
-  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);
-}
-button:hover, .btn:hover { background: var(--color-surface-hover); border-color: var(--color-border-strong); }
-button.primary, .btn-primary { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
-button.danger, .btn-danger { color: var(--color-danger); border-color: var(--color-danger); background: var(--color-danger-soft); }
-table { width: 100%%; border-collapse: collapse; }
-th, td { text-align: left; padding: .45rem .4rem; border-bottom: 1px solid var(--color-border); font-size: .9rem; vertical-align: top; }
-th { color: var(--color-text-muted); font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
-code, pre { font-family: var(--font-mono); font-size: .85rem; }
-pre { white-space: pre-wrap; overflow: auto; }
-a { color: var(--color-primary); }
-.banner { padding: .65rem .8rem; border-radius: var(--radius); background: var(--color-danger-soft); color: var(--color-danger); border: 1px solid var(--color-danger); margin-bottom: 1rem; }
-.ok { color: var(--color-success); }
-.pill { display: inline-block; font-size: .72rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; padding: .12rem .45rem; border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-text-muted); }
-.mono { font-family: var(--font-mono); font-size: .85rem; }
-
-@media (max-width: 720px) {
-  body.plugin-ui { padding: 0 0 1.25rem; }
-  .card { padding: .9rem .85rem; }
-  .row { align-items: stretch; }
-  input, textarea, select { max-width: 100%%; }
-  .tab-toolbar, .tab-toolbar.is-spread { flex-direction: column; align-items: stretch; }
-  .tab-toolbar-actions { width: 100%%; flex-wrap: wrap; }
-  .tab-toolbar-actions select { width: 100%%; max-width: 100%%; }
-  .table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { min-width: 36rem; }
-  table:has(td[data-label]) { min-width: 0; }
-  table:has(td[data-label]) thead { display: none; }
-  table:has(td[data-label]),
-  table:has(td[data-label]) tbody,
-  table:has(td[data-label]) tr,
-  table:has(td[data-label]) th,
-  table:has(td[data-label]) td { display: block; width: 100%%; }
-  table:has(td[data-label]) tbody tr { padding: .75rem 0; border-bottom: 1px solid var(--color-border); }
-  table:has(td[data-label]) th, table:has(td[data-label]) td { padding: .2rem 0; border: none; }
-  table:has(td[data-label]) td[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    font-size: .72rem;
-    font-weight: 500;
-    color: var(--color-text-muted);
-    margin-bottom: .1rem;
-  }
-  .replica-progress { min-width: 0; }
-  .side-panel { width: min(32rem, 100vw); max-width: 100vw; }
-  .side-panel-foot { flex-wrap: wrap; }
-}
-</style>
+%s
 </head>
 <body class="plugin-ui">
 %s
@@ -493,7 +376,7 @@ a { color: var(--color-primary); }
   }
 })();
 </script>
-%s</body></html>`, attr, base, html.EscapeString(title), kicker, body, liveBoot(sess))
+%s</body></html>`, attr, base, html.EscapeString(title), pluginui.Style(), kicker, body, liveBoot(sess))
 }
 
 // Require is middleware that attaches *Session or writes 401.

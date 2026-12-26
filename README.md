@@ -71,6 +71,18 @@ which denies a session with no permissions.
 `DASHBOARD_SSO_OPTIONAL=1` is only for local tests. Never send `CONTROLLER_KEY`
 to the browser.
 
+The look of the pages comes from the same package. `dashui.WriteHTML` puts
+`pluginui.Style()` in the page, so do not add CSS. The dashboard shows a page with
+its own styles, and a `<button>` without a class has none there. Use the helpers:
+
+```go
+pluginui.Toolbar(`<h2>Keys</h2>`, pluginui.AddLink("Add key", "keys/new")) // the head of a section
+pluginui.SubmitButton("Save key", "key-form")                             // the foot of a side panel
+```
+
+What adds something, and what sends a side panel, is `btn btn-primary btn-sm`. In a
+test, `pluginuitest.CheckButtons(t, page, "Add key")` checks a rendered page.
+
 API calls the controller proxies to a plugin arrive with the controller key
 whoever the user is. Read the caller from the signed `X-Flynn-Caller` header
 with `plugincaller.FromRequest(r, controllerKey)`

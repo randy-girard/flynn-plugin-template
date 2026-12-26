@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/randy-girard/flynn/pkg/pluginui"
 )
 
 func TestFromRequestOptionalHeaders(t *testing.T) {
@@ -159,5 +161,14 @@ func TestWriteHTMLLoadsLiveClient(t *testing.T) {
 	WriteHTML(rec, &Session{AppID: `abc");alert(1)`}, "Overview", `<div></div>`)
 	if strings.Contains(rec.Body.String(), "FlynnLive.watch") {
 		t.Fatal("rejected app id still subscribed")
+	}
+}
+
+// NEW-15: the pages of all plugins share one stylesheet.
+func TestWriteHTMLUsesTheSharedStyle(t *testing.T) {
+	rec := httptest.NewRecorder()
+	WriteHTML(rec, &Session{AppID: "demo"}, "Overview", `<div class="card">hello</div>`)
+	if page := rec.Body.String(); !strings.Contains(page, pluginui.Style()) || strings.Count(page, "<style") != 1 {
+		t.Error("the page has a stylesheet of its own")
 	}
 }
