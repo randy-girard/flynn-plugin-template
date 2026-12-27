@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/randy-girard/flynn-plugin-template/internal/dashui"
+	"github.com/randy-girard/flynn/pkg/pluginkit/pluginhttp"
 )
 
 var exampleDashNav = [][2]string{
@@ -65,5 +66,5 @@ func main() {
 	} else {
 		log.Printf("example plugin listening on %s", listen)
 	}
-	log.Fatal(http.ListenAndServe(listen, h))
+	pluginhttp.Run(listen, h)
 }
