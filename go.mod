@@ -4,7 +4,7 @@ go 1.24.0
 
 toolchain go1.24.12
 
-require github.com/randy-girard/flynn v0.0.0-20261227011105-5c0113474cfc
+require github.com/randy-girard/flynn v0.0.0-20261227090020-ecba9becb6cb
 
 require (
 	github.com/docker/go-units v0.3.0 // indirect
